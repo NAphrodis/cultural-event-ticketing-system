@@ -1,0 +1,694 @@
+﻿.page {
+  min-height: 100vh;
+  padding: 0 24px 50px;
+  background: #080d12;
+  color: #f1f5f9;
+}
+
+.container {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* Header and navigation */
+
+.header {
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  border-bottom: 1px solid #1e2935;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brandMark {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  border-radius: 11px;
+  background: #16a36a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.brandText {
+  color: #f1f5f9;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #6ee7ad;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.backLink:hover {
+  color: #a7f3d0;
+}
+
+/* Main content */
+
+.content {
+  min-height: 580px;
+  padding-top: 48px;
+}
+
+.eventDetail {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* Event detail image */
+
+.eventImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  margin-bottom: 30px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #263442;
+  border-radius: 17px;
+  background: #17232e;
+}
+
+.eventImage::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(5, 15, 13, 0.20),
+    transparent 50%
+  );
+}
+
+.eventImageMedia {
+  object-fit: cover;
+  object-position: center;
+  transition:
+    transform 450ms ease,
+    filter 450ms ease;
+}
+
+.eventImage:hover .eventImageMedia {
+  transform: scale(1.02);
+  filter: saturate(1.05);
+}
+
+.imageBadge {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 2;
+  padding: 9px 15px;
+  color: #d1fae5;
+  background: rgba(8, 35, 26, 0.93);
+  border: 1px solid rgba(110, 231, 173, 0.25);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Event heading */
+
+.eventHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.category {
+  display: inline-flex;
+  padding: 7px 12px;
+  border: 1px solid rgba(74, 222, 160, 0.17);
+  border-radius: 30px;
+  background: rgba(22, 163, 106, 0.13);
+  color: #6ee7ad;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.eventReference {
+  color: #8291a1;
+  font-size: 12px;
+}
+
+.eventTitle {
+  max-width: 750px;
+  margin-bottom: 18px;
+  color: #f1f5f9;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -1.5px;
+  overflow-wrap: anywhere;
+}
+
+.eventDescription {
+  max-width: 650px;
+  color: #a2afbd;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Event information cards */
+
+.informationGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 42px;
+}
+
+.informationCard {
+  display: flex;
+  min-height: 170px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  padding: 26px;
+  border: 1px solid #263442;
+  border-radius: 14px;
+  background: #111a24;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.informationCard:hover {
+  border-color: rgba(74, 222, 160, 0.35);
+  transform: translateY(-2px);
+}
+
+.cardLabel {
+  color: #94a3b2;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cardValue {
+  color: #f1f5f9;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.priceValue {
+  color: #6ee7ad;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  overflow-wrap: anywhere;
+}
+
+.cardDescription {
+  color: #8291a1;
+  font-size: 12px;
+}
+
+/* Before purchase notice */
+
+.notice {
+  margin-top: 28px;
+  padding: 22px 24px;
+  border: 1px solid rgba(74, 222, 160, 0.16);
+  border-left: 4px solid #16a36a;
+  border-radius: 8px;
+  background: #10231d;
+}
+
+.notice strong {
+  display: block;
+  margin-bottom: 9px;
+  color: #6ee7ad;
+  font-size: 13px;
+}
+
+.notice p {
+  color: #b6c9bf;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* General buttons */
+
+.bottomActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.primaryButton {
+  border: 1px solid #16a36a;
+  background: #16a36a;
+  color: #ffffff;
+}
+
+.primaryButton:hover {
+  border-color: #128653;
+  background: #128653;
+}
+
+.secondaryButton {
+  border: 1px solid #334155;
+  background: #111a24;
+  color: #e2e8f0;
+}
+
+.secondaryButton:hover {
+  border-color: #16a36a;
+  color: #6ee7ad;
+}
+
+/* Loading state */
+
+.skeleton {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.skeletonLabel,
+.skeletonTitle,
+.skeletonText,
+.skeletonCard {
+  border-radius: 8px;
+  background: #263442;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skeletonLabel {
+  width: 125px;
+  height: 25px;
+  margin-bottom: 30px;
+}
+
+.skeletonTitle {
+  width: 75%;
+  height: 44px;
+  margin-bottom: 20px;
+}
+
+.skeletonText {
+  width: 65%;
+  height: 17px;
+}
+
+.skeletonCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 45px;
+}
+
+.skeletonCard {
+  height: 170px;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Error and not-found states */
+
+.statusPanel {
+  display: flex;
+  max-width: 600px;
+  min-height: 310px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+  padding: 35px 24px;
+  border: 1px solid #263442;
+  border-radius: 15px;
+  background: #111a24;
+  text-align: center;
+}
+
+.statusIcon {
+  display: grid;
+  width: 65px;
+  height: 65px;
+  place-items: center;
+  margin-bottom: 20px;
+  border: 1px solid rgba(74, 222, 160, 0.2);
+  border-radius: 50%;
+  background: rgba(22, 163, 106, 0.13);
+  color: #6ee7ad;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.statusTitle {
+  margin-bottom: 13px;
+  color: #f1f5f9;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.statusDescription {
+  max-width: 430px;
+  margin-bottom: 19px;
+  color: #9aa8b7;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.errorMessage {
+  margin-bottom: 12px;
+  color: #fca5a5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Ticket purchase section */
+
+.purchasePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 28px;
+  padding: 26px;
+  background: #111a24;
+  border: 1px solid #263442;
+  border-radius: 16px;
+}
+
+.purchaseIntro h2 {
+  margin-bottom: 8px;
+  color: #f1f5f9;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.purchaseIntro p {
+  color: #9aa8b7;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.purchaseButton {
+  display: inline-flex;
+  min-height: 49px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 20px;
+  color: #ffffff;
+  background: #16a36a;
+  border: 1px solid #16a36a;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.purchaseButton:hover:not(:disabled) {
+  background: #128653;
+  border-color: #128653;
+  box-shadow: 0 6px 18px rgba(22, 163, 106, 0.18);
+  transform: translateY(-2px);
+}
+
+.purchaseButton:focus-visible {
+  outline: 2px solid #4adea0;
+  outline-offset: 4px;
+}
+
+.purchaseButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Purchase error */
+
+.purchaseError {
+  padding: 15px;
+  color: #fca5a5;
+  background: #281719;
+  border: 1px solid rgba(248, 113, 113, 0.24);
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.loginLink {
+  display: inline-block;
+  margin-top: 8px;
+  color: #6ee7ad;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.loginLink:hover {
+  color: #a7f3d0;
+}
+
+/* Purchase success */
+
+.purchaseSuccess {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  background: #10251d;
+  border: 1px solid rgba(74, 222, 160, 0.25);
+  border-radius: 10px;
+}
+
+.purchaseSuccess strong {
+  color: #6ee7ad;
+  font-size: 15px;
+}
+
+.purchaseSuccess p {
+  color: #b6c9bf;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.ticketCode {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 16px;
+  color: #a7f3d0;
+  background: #080d12;
+  border: 1px dashed #398b69;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.ticketNote {
+  font-size: 12px !important;
+}
+
+/* Footer */
+
+.footer {
+  margin-top: 65px;
+  padding-top: 23px;
+  border-top: 1px solid #1e2935;
+  color: #8291a1;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Keyboard accessibility */
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid #4adea0;
+  outline-offset: 4px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 620px) {
+  .page {
+    padding: 0 16px 35px;
+  }
+
+  .header {
+    min-height: 65px;
+  }
+
+  .brandText {
+    font-size: 14px;
+  }
+
+  .content {
+    min-height: 500px;
+    padding-top: 30px;
+  }
+
+  .eventImage {
+    aspect-ratio: 4 / 3;
+    min-height: 180px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+  }
+
+  .imageBadge {
+    left: 13px;
+    bottom: 13px;
+    padding: 7px 11px;
+    font-size: 10px;
+  }
+
+  .eventTitle {
+    font-size: 33px;
+    letter-spacing: -0.8px;
+  }
+
+  .eventDescription {
+    font-size: 14px;
+  }
+
+  .informationGrid,
+  .skeletonCards {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    margin-top: 28px;
+  }
+
+  .informationCard {
+    min-height: 140px;
+    padding: 22px;
+  }
+
+  .cardValue {
+    font-size: 28px;
+  }
+
+  .priceValue {
+    font-size: 25px;
+  }
+
+  .notice {
+    padding: 19px;
+  }
+
+  .purchasePanel {
+    padding: 19px;
+    margin-top: 22px;
+    border-radius: 13px;
+  }
+
+  .purchaseIntro h2 {
+    font-size: 19px;
+  }
+
+  .purchaseButton {
+    min-height: 46px;
+  }
+
+  .purchaseSuccess {
+    padding: 14px;
+  }
+
+  .footer {
+    margin-top: 45px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brandText {
+    font-size: 12px;
+  }
+
+  .backLink {
+    font-size: 11px;
+  }
+
+  .eventTitle {
+    font-size: 29px;
+  }
+
+  .eventHeading {
+    align-items: flex-start;
+  }
+
+  .priceValue {
+    font-size: 23px;
+  }
+}
+
+/* Reduced motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .eventImage:hover .eventImageMedia {
+    transform: none;
+  }
+
+  .informationCard:hover {
+    transform: none;
+  }
+}
